@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and test/build output
+*.log
+coverage/
+dist/
+build/
+.next/
+out/
+.cache/
+.parcel-cache/
+.turbo/
+.vite/
+
+# Operating system files
+.DS_Store
+Thumbs.db
