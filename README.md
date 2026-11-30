@@ -6,30 +6,14 @@
 
 ## Team
 
-**Team name:** TBD (confirm before submission)  
-**Team members:** Aniket, Kapil, Vivek Reddy, Tushar, Sachin
-
-All members will commit using their own identifiable GitHub accounts. Repository URL and assessor access confirmation are pending team entry.
+**Team name:** Keyboard Warriors  
+**Team members:** Aniket, Kapil Kumar, Vivek Reddy, Tushar, Sachin
 
 ## Problem Statement
 
-**Problem hypothesis:** In a fictional organisation that relies on manual document inspection, verification may cause delays, inconsistent decisions and repeated submissions. These pain points have not yet been validated with evidence.
+**Problem hypothesis:** In an organisation that relies on manual document inspection, verification may cause delays, inconsistent decisions and repeated submissions. These pain points have not yet been validated with evidence.
 
 VeriFlow AI aims to automate routine document verification through an asynchronous processing pipeline, intelligent data extraction, configurable validation rules and actionable customer feedback. Unresolved cases are routed to an exception process rather than automatically approved.
-
-## Candidate Problems and Selection
-
-The following are proposed alternatives for the team to confirm in Stage 1; they are not presented as a historical record of completed research.
-
-| Candidate | Decision and rationale | Next step |
-| --- | --- | --- |
-| Slow manual document verification | Selected: focused, testable end-to-end workflow with measurable outcomes | Validate using synthetic cases and a manual baseline |
-| Repeated onboarding form entry | Parked: broader form integration scope | Map duplicate fields and test prefill |
-| Unclear application status | Parked as standalone problem: status tracking is included in selected MVP | Test dashboard clarity with participants |
-| Customer abandonment during onboarding | Parked: requires behavioural evidence and longer observation | Conduct synthetic journey usability tests |
-| Sophisticated document fraud | Parked: reliable detection requires trusted data and specialist evaluation | Investigate signed documents and authorised issuer services |
-
-Record the team's actual candidate discussion and final rationale in `docs/01-problem-framing.md`.
 
 ## Objectives
 
@@ -57,43 +41,6 @@ Record the team's actual candidate discussion and final rationale in `docs/01-pr
 | Verification | Rule-based engine, trusted-source adapter | Validation and authenticity checks |
 | Notifications | Nodemailer with SMTP | Status and correction emails |
 | Version control | Git, GitHub | Collaboration and source management |
-
-## Evidence and Assumptions Register
-
-| ID | Classification | Statement | Source or validation plan |
-| --- | --- | --- | --- |
-| G01 | Given | Organisation and customers are fictional; synthetic data only. | Challenge brief, section 5 |
-| G02 | Given | Onboarding can begin digitally or through an assisted channel. | Challenge brief, section 5 |
-| G03 | Given | Industry, regulations, systems and business rules are unspecified; mocks are permitted. | Challenge brief, section 5 |
-| G04 | Given | UI, API, data store and AI component are mandatory. | Challenge brief, section 6 |
-| A01 | Assumption | The fictional organisation requests identity and address documents. | Confirm with a hypothetical business owner; document selected rules. |
-| A02 | Assumption | Email is available for status notifications. | Test a simulated inbox and alternative dashboard status. |
-| A03 | Assumption | A predefined set of mandatory verification rules and synthetic issuer records exists. | Define fixtures and expected outcomes before testing. |
-| A04 | Assumption | Unresolved cases can be referred to an authorised reviewer. | Confirm escalation policy; keep this outside the automated MVP. |
-| H01 | Hypothesis | Automation reduces verification time. | Compare identical synthetic cases against a timed manual baseline. |
-| H02 | Hypothesis | Background processing improves upload responsiveness. | Compare synchronous and queued request latency. |
-| H03 | Hypothesis | AI-assisted extraction improves field extraction over OCR-only parsing. | Compare field-level exact match accuracy on labelled fixtures. |
-| H04 | Hypothesis | Targeted feedback reduces repeated submission failures. | Test correction journeys with participants using fictional data. |
-| H05 | Hypothesis | Cross-document checks detect inconsistent information. | Measure detection on deliberately mismatched fixtures. |
-
-**Researched evidence:** No external research has yet been recorded by the team. Add source URL, access date, supported claim and limitations when research is conducted. Do not treat proposed benefits as established facts.
-
-## Scope and Implementation Transparency
-
-| Component | MVP approach | Current status |
-| --- | --- | --- |
-| User interface | React registration, upload and status dashboard | Planned |
-| Service/API | Express REST API | Planned |
-| Data store | MongoDB | Planned |
-| AI component | Gemini structured extraction or clearly labelled mock | Planned |
-| Object storage | Private AWS S3; local substitute if needed and disclosed | Planned |
-| Background jobs | BullMQ and Redis | Planned |
-| OCR | Tesseract.js on synthetic documents | Planned |
-| Issuer verification | Synthetic issuer registry; no live government integration | Planned simulation |
-| Email | Test inbox or mock notification service | Planned simulation |
-| Manual review | Exception status only; reviewer portal outside MVP | Deferred |
-
-The selected testable slice is one fictional identity document and one fictional address document, from upload through verification and targeted resubmission. No real customer data, live KYC integrations or regulatory compliance are assumed. The assisted channel is not implemented in the MVP. All statuses above must be updated as implementation progresses; no feature or test result is claimed as completed.
 
 ## AI Component and Safety
 
@@ -312,51 +259,9 @@ Run the committed Postman collection once available, using synthetic fixtures. R
 
 Measure end-to-end verification latency, OCR field accuracy, automatic completion rate, false acceptance rate, false rejection rate and resubmission success rate. Compare the results with a manually checked synthetic baseline. No performance improvements are claimed until measured.
 
-## Test Evidence Log
-
-No tests have been executed or measured for this README. Record actual results in the following format after running the prototype.
-
-| Test ID | Synthetic fixture | Expected | Actual | Pass/fail | Evidence / commit |
-| --- | --- | --- | --- | --- | --- | --- |
-| T01 | Matching identity and address | Verified | Not run | Pending | — |
-| T02 | Conflicting DOB | Resubmission required | Not run | Pending | — |
-| T03 | Unknown issuer record | Unverified | Not run | Pending | — |
-| T04 | Unreadable scan | Resubmission required | Not run | Pending | — |
-| T05 | AI returns unsupported field | No automatic approval | Not run | Pending | — |
-| T06 | Corrected document | Reverified | Not run | Pending | — |
-
-## MVP Roadmap
-
-- [ ] Customer registration, login and upload interface
-- [ ] Private AWS S3 integration
-- [ ] MongoDB submission records and status tracking
-- [ ] Redis and BullMQ background worker
-- [ ] OCR and AI-assisted structured field extraction
-- [ ] Rule-based verification and mock trusted-source adapter
-- [ ] Automated decisions and email notifications
-- [ ] Targeted resubmission and reverification
-- [ ] Synthetic test cases and measured results
-- [ ] Exception-handling workflow
-
 ## Key Differentiators
 
 VeriFlow AI combines asynchronous processing with explainable, evidence-based document decisions. Unlike an OCR-only workflow, it separates text extraction from validation and authenticity checks, gives customers specific correction instructions and preserves successful checks during resubmission when still applicable.
-
-## Limitations and Future Scope
-
-The MVP is not a production KYC service. OCR cannot independently prove authenticity, and mock verification is not government verification. Future work includes authorised issuer integrations, digitally signed document verification, consent-based identity checks, stronger fraud detection, monitoring and regulatory review.
-
-## Repository Milestones and Submission Checkpoints
-
-| Checkpoint | Required evidence | Status |
-| --- | --- | --- |
-| Within 30 minutes | One team repository, assessor access confirmed, URL submitted, team members identified, initial README committed | Pending confirmation |
-| After Stage 1 | `docs/01-problem-framing.md` with candidate problems, evidence, assumptions, rationale and parked problems; tag `stage1-complete` | Pending |
-| After Stage 2 | `docs/02-design.md`, diagrams in `docs/diagrams/`, technology decisions, AI design and test approach; tag `stage2-complete` | Pending |
-| During build | Incremental source, configuration templates, synthetic fixtures and tests; AI work/review log | Pending |
-| Before presentation | Working demo, updated README, actual test results and limitations; push final commit and tag `hackathon-final` before cutoff | Pending |
-
-Example milestone commands (run only after the corresponding work is complete):
 
 ```bash
 git add README.md docs/01-problem-framing.md
@@ -377,8 +282,6 @@ git tag -a hackathon-final -m "Final demonstration version"
 git push origin HEAD
 git push origin hackathon-final
 ```
-
-Use meaningful incremental commits, e.g. `feat: enqueue document verification jobs` and `test: cover mismatched synthetic documents`. Review staged files for secrets before committing. Do not rewrite or delete repository history after submission unless instructed by an assessor. Keep AI guidance and review artefacts, not just generated output.
 
 ## Conclusion
 
