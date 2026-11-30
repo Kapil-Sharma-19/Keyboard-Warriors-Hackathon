@@ -1,9 +1,19 @@
 const express = require("express");
-const notImplemented = require("./notImplemented");
 const authMiddleware = require("../middlewares/authMiddleware");
+const {
+  createUploadUrl,
+  confirmUpload,
+  getPreviewUrl,
+  removeDocument,
+} = require("../controllers/documentController");
 
 const router = express.Router();
 
-router.post("/upload", authMiddleware, notImplemented);
+router.use(authMiddleware);
+
+router.post("/upload-url", createUploadUrl);
+router.post("/confirm", confirmUpload);
+router.post("/preview", getPreviewUrl);
+router.delete("/delete", removeDocument);
 
 module.exports = router;
